@@ -1,0 +1,2 @@
+# Install from the repository root; optional extras are documented in README.md.
+-e .

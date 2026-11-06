@@ -1,0 +1,77 @@
+# Starting point for a NEW training run, not a historical paper-run configuration.
+# Use the same MAE, bin edges, taxon order and student as the preceding stages.
+name: xmeta_example
+use_dna: true
+
+data:
+  type: mae_only
+  feature_path: data/abundance.csv
+  bin_edges_path: data/bin_edges.npy
+  otu_csv: data/otus.csv
+  mae_feature_names: data/otus.csv
+  train_meta: data/train.csv
+  val_meta: data/val.csv
+  dna_dir: data/dna
+  dna_ext: .pt
+  max_genes: 1024
+  max_genes_mode: random
+  max_genes_mode_val: head
+  meta_csv: data/metadata.csv
+  meta_fields: [age_bin, sex, country, bmi_bin, disease]
+  mask_nonzero_ratio: 0.6
+  mask_zero_ratio: 0.1
+  min_mask_nonzero: 1
+  mask_nonzero_weight: 5.0
+
+T: 1000
+beta_schedule: linear
+beta_start: 1.0e-4
+beta_end: 2.0e-2
+
+model:
+  type: xmeta_dit
+  taxa_dim: 512
+  hidden_dim: 512
+  depth: 8
+  num_heads: 8
+  student:
+    ckpt: checkpoints/student.pt
+    input_dim: 768
+    hidden_dim: 512
+    output_dim: 512
+    # Matches align.yaml for NEW training; do not infer old checkpoint heads.
+    num_heads: 8
+    num_inds: 64
+    dropout: 0.3
+  # Example capacities, including Unknown=0. Adapt to your actual vocabularies.
+  meta_num_classes: [9, 4, 65, 6, 126]
+  meta_emb_dim: 64
+
+latent_diffusion:
+  enable: true
+  mae_ckpt: checkpoints/mae.pt
+  bin_edges_path: data/bin_edges.npy
+  scale_factor: 1.6
+  encoder:
+    hidden_dim: 512
+    num_layers: 6
+    num_heads: 8
+    dropout: 0.05
+
+train:
+  epochs: 200
+  batch_size: 16
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  amp: true
+  prediction_type: sample
+  aux_cls_loss_weight: 0.1
+  ce_class_weight_zero: 0.1
+  warmup_ratio: 0.2
+  min_lr_ratio: 0.05
+  cond_dropout_prob: 0.1
+
+num_workers: 0
+pin_memory: false
+prefetch_factor: null
+output_dir: outputs/dit

@@ -1,0 +1,45 @@
+# Starting point for a NEW training run, not a historical paper-run configuration.
+# teacher_model must describe the MAE you actually trained.
+data:
+  chunk_dir: data/dna
+  file_ext: .pt
+  train_meta: data/train.csv
+  val_meta: data/val.csv
+  feature_path: data/abundance.csv
+  bin_edges_path: data/bin_edges.npy
+  otu_csv: data/otus.csv
+
+teacher_model:
+  mae_ckpt: checkpoints/mae.pt
+  hidden_dim: 512
+  num_layers: 6
+  num_heads: 8
+  dropout: 0.05
+
+model:
+  input_dim: 768
+  hidden_dim: 512
+  mae_latent_dim: 512
+  # Must equal model.student.num_heads in the DiT config for this NEW run.
+  num_heads: 8
+  num_inds: 64
+  dropout: 0.3
+
+loss:
+  temperature: 0.15
+  mse_weight: 2.0
+  rnc_weight: 0.2
+  cosine_weight: 1.0
+
+train:
+  save_dir: outputs/alignment
+  epochs: 200
+  batch_size: 32
+  num_workers: 0
+  lr: 5.0e-4
+  lr_scheduler: cosine
+  lr_min: 5.0e-6
+  weight_decay: 1.0e-3
+  mask_ratio: 0.3
+  min_chunks: 32
+  seed: 42
