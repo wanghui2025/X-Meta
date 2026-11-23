@@ -9,7 +9,7 @@ from tqdm import tqdm
 from torch.utils.tensorboard import SummaryWriter
 import torch.distributed as dist
 
-from gutclip.utils.ablation import gate_condition_inputs, get_ablation_settings
+from xmeta.utils.ablation import gate_condition_inputs, get_ablation_settings
 
 
 def build_cosine_schedule_with_warmup(

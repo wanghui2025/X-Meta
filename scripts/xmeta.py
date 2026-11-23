@@ -10,13 +10,13 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 TASKS = {
     "pretrain": ("pretrain_foundation.py",),
-    "align": ("-m", "gutclip.cmdline.train_mae_chunk_distill"),
-    "train-generator": ("-m", "gutclip.cmdline.train_xmeta_dit"),
-    "generate": ("-m", "gutclip.cmdline.sample_xmeta_dit"),
+    "align": ("-m", "xmeta.cmdline.train_mae_chunk_distill"),
+    "train-generator": ("-m", "xmeta.cmdline.train_xmeta_dit"),
+    "generate": ("-m", "xmeta.cmdline.sample_xmeta_dit"),
     "bin": ("scripts/compute_edges.py",),
     "extract-abundance": ("scripts/extract_xmeta_embeddings.py",),
     "extract-sequence": ("scripts/extract_dna_embeddings.py",),
-    "prepare-dna": ("-m", "gutclip.utils.extract_dnabert_embeddings"),
+    "prepare-dna": ("-m", "xmeta.utils.extract_dnabert_embeddings"),
     "smoke": ("examples/smoke_test.py",),
 }
 

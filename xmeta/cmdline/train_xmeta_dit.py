@@ -9,12 +9,12 @@ import torch.distributed as dist
 from torch.nn.parallel import DistributedDataParallel as DDP
 from omegaconf import OmegaConf
 
-from gutclip.data.tree_diffusion_dataset import TreeDiffusionDataModule
-from gutclip.diffusion import linear_beta_schedule, cosine_beta_schedule
-from gutclip.engine.trainer_tree_diffusion import TreeDiffusionTrainer
-from gutclip.models import build_model
-from gutclip.models.taxa_flat_attn_model import TaxaAttentionEncoder
-from gutclip.models.xmeta_mae import XMetaMAE
+from xmeta.data.tree_diffusion_dataset import TreeDiffusionDataModule
+from xmeta.diffusion import linear_beta_schedule, cosine_beta_schedule
+from xmeta.engine.trainer_tree_diffusion import TreeDiffusionTrainer
+from xmeta.models import build_model
+from xmeta.models.taxa_flat_attn_model import TaxaAttentionEncoder
+from xmeta.models.xmeta_mae import XMetaMAE
 
 
 def is_dist():

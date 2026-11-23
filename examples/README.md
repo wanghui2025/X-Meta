@@ -29,8 +29,8 @@ Run from the repository root:
 
 ```bash
 python pretrain_foundation.py --config configs/examples/pretrain.yaml
-python -m gutclip.cmdline.train_mae_chunk_distill --config configs/examples/align.yaml
-python -m gutclip.cmdline.train_xmeta_dit --config configs/examples/dit.yaml --seed 42
+python -m xmeta.cmdline.train_mae_chunk_distill --config configs/examples/align.yaml
+python -m xmeta.cmdline.train_xmeta_dit --config configs/examples/dit.yaml --seed 42
 ```
 
 Complete MAE training first, then update `teacher_model.mae_ckpt` in the

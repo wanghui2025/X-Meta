@@ -6,7 +6,7 @@ import pytest
 import torch
 from omegaconf import OmegaConf
 
-from gutclip.data.tree_diffusion_dataset import MAEOnlyCollate, TreeDiffusionDataModule
+from xmeta.data.tree_diffusion_dataset import MAEOnlyCollate, TreeDiffusionDataModule
 
 
 @pytest.fixture

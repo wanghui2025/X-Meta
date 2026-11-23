@@ -4,14 +4,14 @@ import pytest
 import torch
 from omegaconf import OmegaConf
 
-from gutclip.cmdline.sample_xmeta_dit import main
-from gutclip.generation import (
+from xmeta.cmdline.sample_xmeta_dit import main
+from xmeta.generation import (
     generate_profiles, load_models, prediction_type, predict_eps, predict_x0,
     residual_closure, validate_inputs,
 )
-from gutclip.models import build_model
-from gutclip.models.taxa_flat_attn_model import TaxaAttentionEncoder
-from gutclip.models.xmeta_mae import XMetaMAE
+from xmeta.models import build_model
+from xmeta.models.taxa_flat_attn_model import TaxaAttentionEncoder
+from xmeta.models.xmeta_mae import XMetaMAE
 
 
 @pytest.fixture

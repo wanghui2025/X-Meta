@@ -1,7 +1,7 @@
 """Detect colliding sample output paths without loading a sequence model."""
 import pytest
 
-from gutclip.utils.extract_dnabert_embeddings import scan_fasta_files
+from xmeta.utils.extract_dnabert_embeddings import scan_fasta_files
 
 
 def test_colliding_fasta_outputs_rejected_before_workers(tmp_path):

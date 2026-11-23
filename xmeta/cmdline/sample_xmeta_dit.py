@@ -6,7 +6,7 @@ import numpy as np
 import torch
 from omegaconf import OmegaConf
 
-from gutclip.generation import generate_profiles
+from xmeta.generation import generate_profiles
 
 
 def main(argv=None):

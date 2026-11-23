@@ -12,7 +12,7 @@ any reported experiment.
 From the repository root, after preparing matching local files:
 
 ```bash
-python -m gutclip.cmdline.sample_xmeta_dit \
+python -m xmeta.cmdline.sample_xmeta_dit \
   --config configs/examples/dit.yaml \
   --ckpt checkpoints/dit.pt \
   --input data/generation_input.npz \

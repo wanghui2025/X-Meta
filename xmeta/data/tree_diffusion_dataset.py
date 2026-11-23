@@ -13,8 +13,8 @@ import torch.distributed as dist
 from contextlib import suppress
 
 from .dna_dataset import DNABERTEmbeddingDataset
-from gutclip.diffusion import linear_beta_schedule, cosine_beta_schedule
-from gutclip.utils import align_features_with_tree
+from xmeta.diffusion import linear_beta_schedule, cosine_beta_schedule
+from xmeta.utils import align_features_with_tree
 import json
 
 def _is_main_process() -> bool:

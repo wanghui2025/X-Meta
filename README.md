@@ -5,7 +5,7 @@ alignment and conditional abundance generation. This is a **pre-submission
 source candidate**, with examples for new runs. It is not a published model
 release or a reproduction of the manuscript's experimental results.
 
-The Python package retains the name `gutclip`. This branch contains the MAE,
+The distribution name is `x-meta`. Use `import xmeta` in Python. This branch contains the MAE,
 sequence aggregator, DiT, training/generation entrypoints and required data
 preparation utilities. Model weights, datasets, server configurations, experiment
 benchmarks, figure scripts and internal development records are not included.
@@ -104,10 +104,10 @@ python scripts/xmeta.py extract-abundance -- \
 
 | Path | Contents |
 | --- | --- |
-| `gutclip/models/` | Abundance encoder/MAE, sequence aggregator and DiT |
-| `gutclip/data/`, `gutclip/loss/`, `gutclip/engine/` | Core data loading, objectives and training |
-| `pretrain_foundation.py`, `gutclip/cmdline/` | Training and generation entrypoints |
-| `gutclip/generation.py` | Conditional sampling, checkpoint loading and decoding |
+| `xmeta/models/` | Abundance encoder/MAE, sequence aggregator and DiT |
+| `xmeta/data/`, `xmeta/loss/`, `xmeta/engine/` | Core data loading, objectives and training |
+| `pretrain_foundation.py`, `xmeta/cmdline/` | Training and generation entrypoints |
+| `xmeta/generation.py` | Conditional sampling, checkpoint loading and decoding |
 | `scripts/` | Launcher, bin preparation and embedding extraction |
 | `configs/examples/` | Three editable training templates |
 | `examples/`, `tests/` | Tiny CPU demonstration and focused regression checks |

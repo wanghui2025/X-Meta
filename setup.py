@@ -5,13 +5,13 @@ from setuptools import find_packages, setup
 ROOT = Path(__file__).resolve().parent
 
 setup(
-    name="gutclip",
+    name="x-meta",
     version="0.1.0",
     description="X-Meta abundance representation, sequence alignment and profile generation",
     long_description=(ROOT / "README.md").read_text(encoding="utf-8"),
     long_description_content_type="text/markdown",
     python_requires=">=3.9",
-    packages=find_packages(include=["gutclip", "gutclip.*"]),
+    packages=find_packages(include=["xmeta", "xmeta.*"]),
     install_requires=[
         "torch>=2.5.1,<2.6",
         "torch-geometric>=2.6.1,<2.7",

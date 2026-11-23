@@ -8,7 +8,7 @@ import torch
 from torch.nn.utils.rnn import pad_sequence
 from torch.utils.data import Dataset
 
-from gutclip.utils.feature_align import align_features_with_tree
+from xmeta.utils.feature_align import align_features_with_tree
 
 
 def _load_feature_names(path: Optional[str]) -> Optional[List[str]]:

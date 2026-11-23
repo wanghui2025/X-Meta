@@ -6,8 +6,8 @@ import pytest
 import torch
 
 from pretrain_foundation import _parse_args
-from gutclip.models.taxa_flat_attn_model import TaxaAttentionEncoder
-from gutclip.models.xmeta_mae import XMetaMAE, generate_biased_mask_for_bins
+from xmeta.models.taxa_flat_attn_model import TaxaAttentionEncoder
+from xmeta.models.xmeta_mae import XMetaMAE, generate_biased_mask_for_bins
 
 
 def make_mae(zero_rate=0.0):

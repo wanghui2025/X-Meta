@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import argparse
 import json
+import sys
 from pathlib import Path
 from typing import Iterable, List, Optional
 
@@ -9,7 +10,12 @@ import pandas as pd
 import torch
 import yaml
 
-from gutclip.utils.feature_align import align_features_with_tree
+# Direct script execution puts scripts/xmeta.py ahead of the package.
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from xmeta.models.taxa_flat_attn_model import TaxaAttentionEncoder
+from xmeta.utils.feature_align import align_features_with_tree
 
 
 def _load_table(path: str) -> pd.DataFrame:
@@ -135,14 +141,6 @@ def main() -> None:
     bin_edges = np.load(bin_edges_path)
     binned = _bin_matrix(df.to_numpy(dtype=np.float32, copy=False), bin_edges)
     feature_names = list(df.columns)
-
-    from importlib.util import spec_from_file_location, module_from_spec
-
-    model_path = Path(__file__).resolve().parents[1] / "gutclip" / "models" / "taxa_flat_attn_model.py"
-    spec = spec_from_file_location("taxa_flat_attn_model", str(model_path))
-    mod = module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    TaxaAttentionEncoder = mod.TaxaAttentionEncoder
 
     hidden_dim = args.hidden_dim or model_cfg.get("hidden_dim", 128)
     num_layers = args.num_layers or model_cfg.get("num_layers", 4)

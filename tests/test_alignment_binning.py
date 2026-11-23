@@ -5,8 +5,8 @@ import pandas as pd
 import pytest
 import torch
 
-from gutclip.data.precomputed_chunk_dataset import PrecomputedChunkDataset, _digitize_row
-from gutclip.data.unlabeled_dataset import XMetaBinningDataset
+from xmeta.data.precomputed_chunk_dataset import PrecomputedChunkDataset, _digitize_row
+from xmeta.data.unlabeled_dataset import XMetaBinningDataset
 
 
 @pytest.mark.parametrize("per_feature", [False, True])

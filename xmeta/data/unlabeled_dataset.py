@@ -7,7 +7,7 @@ import pandas as pd
 import torch
 from torch.utils.data import Dataset
 
-from gutclip.utils import align_features_with_tree
+from xmeta.utils import align_features_with_tree
 
 
 def _load_table(path: str) -> pd.DataFrame:

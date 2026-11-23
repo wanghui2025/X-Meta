@@ -3,8 +3,8 @@
 import pytest
 import torch
 
-from gutclip.models.chunk_aggregator import ChunkAggregator
-from gutclip.models.diffusion.xmeta_dit import XMetaDiT
+from xmeta.models.chunk_aggregator import ChunkAggregator
+from xmeta.models.diffusion.xmeta_dit import XMetaDiT
 
 
 def make_model(checkpoint=None):

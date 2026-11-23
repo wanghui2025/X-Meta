@@ -15,9 +15,9 @@ import yaml
 from torch.utils.data import DataLoader
 from torch.utils.data.distributed import DistributedSampler
 
-from gutclip.data.unlabeled_dataset import XMetaBinningDataset
-from gutclip.models.taxa_flat_attn_model import TaxaAttentionEncoder
-from gutclip.models.xmeta_mae import XMetaMAE
+from xmeta.data.unlabeled_dataset import XMetaBinningDataset
+from xmeta.models.taxa_flat_attn_model import TaxaAttentionEncoder
+from xmeta.models.xmeta_mae import XMetaMAE
 
 
 def _load_otu_list(path: str):

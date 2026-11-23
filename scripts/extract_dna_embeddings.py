@@ -15,6 +15,7 @@ Design choices (aligned with training):
 
 import argparse
 import os
+import sys
 from pathlib import Path
 from typing import List, Tuple,Optional
 
@@ -26,9 +27,11 @@ from torch.utils.data import DataLoader, Dataset
 from tqdm import tqdm
 
 
-def load_chunk_aggregator():
-    from gutclip.models.chunk_aggregator import ChunkAggregator
-    return ChunkAggregator
+# Direct script execution puts scripts/xmeta.py ahead of the package.
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from xmeta.models.chunk_aggregator import ChunkAggregator
 
 
 class DNAInferenceDataset(Dataset):
@@ -89,7 +92,6 @@ def collate_fn(batch):
 
 
 def load_model(ckpt_path: Path, args, device: torch.device):
-    ChunkAggregator = load_chunk_aggregator()
     model = ChunkAggregator(
         input_dim=args.input_dim,
         hidden_dim=args.hidden_dim,

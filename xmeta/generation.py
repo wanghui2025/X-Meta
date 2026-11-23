@@ -10,11 +10,11 @@ import numpy as np
 import torch
 from omegaconf import OmegaConf
 
-from gutclip.diffusion import cosine_beta_schedule, linear_beta_schedule
-from gutclip.models import build_model
-from gutclip.models.taxa_flat_attn_model import TaxaAttentionEncoder
-from gutclip.models.xmeta_mae import XMetaMAE
-from gutclip.utils.ablation import gate_condition_inputs, get_ablation_settings
+from xmeta.diffusion import cosine_beta_schedule, linear_beta_schedule
+from xmeta.models import build_model
+from xmeta.models.taxa_flat_attn_model import TaxaAttentionEncoder
+from xmeta.models.xmeta_mae import XMetaMAE
+from xmeta.utils.ablation import gate_condition_inputs, get_ablation_settings
 
 EPS = 1e-12
 

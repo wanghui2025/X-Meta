@@ -14,12 +14,12 @@ from torch.nn.parallel import DistributedDataParallel as DDP
 from torch.utils.data import DataLoader
 from torch.utils.data.distributed import DistributedSampler
 
-from gutclip.data import PrecomputedChunkDataset
-from gutclip.models import ChunkAggregator
-from gutclip.loss.xmeta_alignment_loss import XMetaAlignmentLoss
-from gutclip.models.taxa_flat_attn_model import TaxaAttentionEncoder
-from gutclip.engine import ChunkDistillationTrainer
-from gutclip.utils.feature_align import align_features_with_tree
+from xmeta.data import PrecomputedChunkDataset
+from xmeta.models import ChunkAggregator
+from xmeta.loss.xmeta_alignment_loss import XMetaAlignmentLoss
+from xmeta.models.taxa_flat_attn_model import TaxaAttentionEncoder
+from xmeta.engine import ChunkDistillationTrainer
+from xmeta.utils.feature_align import align_features_with_tree
 
 
 def _load_config(path: str) -> Dict:

@@ -11,11 +11,11 @@ from __future__ import annotations
 import torch
 import torch.nn.functional as F
 
-from gutclip.loss.xmeta_alignment_loss import XMetaAlignmentLoss
-from gutclip.models.chunk_aggregator import ChunkAggregator
-from gutclip.models.diffusion.xmeta_dit import XMetaDiT
-from gutclip.models.taxa_flat_attn_model import TaxaAttentionEncoder
-from gutclip.models.xmeta_mae import XMetaMAE
+from xmeta.loss.xmeta_alignment_loss import XMetaAlignmentLoss
+from xmeta.models.chunk_aggregator import ChunkAggregator
+from xmeta.models.diffusion.xmeta_dit import XMetaDiT
+from xmeta.models.taxa_flat_attn_model import TaxaAttentionEncoder
+from xmeta.models.xmeta_mae import XMetaMAE
 
 
 def main() -> None:

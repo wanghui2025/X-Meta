@@ -3,7 +3,7 @@ import torch.nn as nn
 import math
 from typing import Optional, Dict, Any
 
-from gutclip.models.chunk_aggregator import ChunkAggregator
+from xmeta.models.chunk_aggregator import ChunkAggregator
 
 
 def modulate(x: torch.Tensor, shift: torch.Tensor, scale: torch.Tensor) -> torch.Tensor:
