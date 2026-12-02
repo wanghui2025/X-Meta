@@ -1,0 +1,7 @@
+[build-system]
+requires = ["setuptools>=75.8,<76", "wheel>=0.45,<0.46"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

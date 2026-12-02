@@ -1,0 +1,8 @@
+name: xmeta
+channels:
+  - conda-forge
+dependencies:
+  - python=3.9
+  - pip
+  - setuptools>=75.8,<76
+  - wheel>=0.45,<0.46
